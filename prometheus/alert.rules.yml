@@ -1,0 +1,18 @@
+groups:
+  - name: demo-alerts
+    rules:
+      - alert: HighRequestLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          description: "P95 de latência > 500ms nos últimos 5 min."
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_errors_total[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          description: "Taxa de erros 5xx > 0.1/s por 5 min."
