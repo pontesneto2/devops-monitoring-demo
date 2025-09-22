@@ -54,17 +54,3 @@ alertmanager/        # config simples (sem envio real)
 docker-compose.yml   # orquestra tudo
 ```
 
-## Subir pro GitHub (passo-a-passo rápido)
-1. Crie um repositório vazio no GitHub (sem README).  
-2. Execute na pasta do projeto:
-
-```bash
-git init
-git branch -M main
-git add .
-git commit -m "feat: devops monitoring demo (prometheus + grafana + node)"
-git remote add origin https://github.com/<seu-usuario>/<seu-repo>.git
-git push -u origin main
-```
-
-Pronto para enviar o link do repositório para a professora.
